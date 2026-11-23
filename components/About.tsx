@@ -190,7 +190,11 @@ export default function About() {
         data-anim
         style={{ "--portrait": `url(${PORTRAIT})` } as React.CSSProperties}
       >
-        <span className="about-portrait-img" role="img" aria-label="Portrait" />
+        <span
+          className="about-portrait-img"
+          role="img"
+          aria-label="Aniket Naik, UI/UX designer and full-stack web developer in Mumbai"
+        />
       </figure>
     </section>
   );

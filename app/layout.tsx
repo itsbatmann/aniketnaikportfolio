@@ -79,7 +79,7 @@ export const metadata: Metadata = {
   // case pages at the home page and ask Google to drop them from the index.
   // Each page declares its own.
   title: {
-    default: `${SITE.name} — ${SITE.role}`,
+    default: SITE.title,
     // Child pages set a bare title; this appends the site name for them.
     template: `%s — ${SITE.shortName}`,
   },
@@ -93,12 +93,12 @@ export const metadata: Metadata = {
     siteName: SITE.shortName,
     locale: "en_US",
     url: SITE_URL,
-    title: `${SITE.name} — ${SITE.role}`,
+    title: SITE.title,
     description: SITE.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} — ${SITE.role}`,
+    title: SITE.title,
     description: SITE.description,
   },
   robots: {
@@ -131,10 +131,17 @@ const personLd = {
     url: SITE_URL,
     jobTitle: SITE.role,
     description: SITE.description,
+    // The headshot from the about section. It is drawn as a CSS background
+    // there, which Google does not index as an image, so it is named here.
+    image: absoluteUrl(SITE.portrait),
     address: {
       "@type": "PostalAddress",
       addressLocality: SITE.locality,
       addressCountry: SITE.country,
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: SITE.college,
     },
     knowsAbout: [
       "UI design",
@@ -144,9 +151,35 @@ const personLd = {
       "Next.js",
       "React",
       "GSAP",
+      // The rest of the kit, as listed in the "Works in" line on the site.
+      "Full-stack web development",
+      "Framer Motion",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "PostgreSQL",
+      "SQL",
+      "Java",
+      "Python",
     ],
     sameAs: [...SITE.socials],
   },
+};
+
+/**
+ * The site itself. Google reads `WebSite.name` on the home page for the site
+ * name it prints above a result — without it, a vercel.app address tends to be
+ * shown as "Vercel" or the bare host.
+ */
+const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": absoluteUrl("/#website"),
+  name: SITE.name,
+  alternateName: [`${SITE.name} Portfolio`, "aniketnaik"],
+  url: absoluteUrl("/"),
+  inLanguage: "en",
+  author: { "@id": absoluteUrl("/#person") },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -174,7 +207,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           // The payload is a literal defined above — no user input reaches it.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
 
-          
+
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
         />
         <ScrollReset />
         <SmoothScroll />

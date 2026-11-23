@@ -37,6 +37,16 @@ export const SITE = {
   /** Used for `og:site_name` and the `title.template` suffix. */
   shortName: "Aniket Naik",
   role: "UI/UX designer and full-stack web developer",
+  /**
+   * The home page <title>: name first, then the role and the city, which is
+   * how a recruiter searches ("full-stack developer Mumbai"). Kept near 60
+   * characters so Google shows it whole.
+   */
+  title: "Aniket Naik — UI/UX Designer & Full-Stack Developer in Mumbai",
+  /** The headshot, also handed to Google in the Person data and the sitemap. */
+  portrait: "/portrait.png",
+  /** Stated on the about section; corroborates the person in structured data. */
+  college: "DG Ruparel College of Arts, Commerce and Science",
   locality: "Mumbai",
   country: "India",
   /**

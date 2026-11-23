@@ -442,6 +442,12 @@ export default function Hero() {
             </svg>
           </span>
         </h1>
+
+        {/* The subtitle under the name, for crawlers and screen readers: the
+            role and the city. Hidden visually — the drawn lockup stays as is. */}
+        <h2 className="sr-only">
+          UI/UX designer and full-stack web developer in Mumbai, India
+        </h2>
       </div>
 
       <a className="scroll-cue" href="#about" data-micro data-anim>
