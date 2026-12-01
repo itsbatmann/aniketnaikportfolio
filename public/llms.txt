@@ -1,6 +1,6 @@
 # Aniket Naik
 
-> Personal portfolio of Aniket Naik, a UI/UX designer and full-stack web developer in Mumbai, India. Aniket designs and builds interfaces, motion and the code underneath them with Next.js, React and GSAP.
+> “I’m a part-time designer and a full-time developer in Mumbai.” Personal portfolio of Aniket Naik, a UI/UX designer and full-stack web developer in Mumbai, India. Aniket designs and builds interfaces, motion and the code underneath them with Next.js, React and GSAP.
 
 Aniket describes the work as a part-time designer and a full-time developer building the whole thing: the interface, the motion and the code. Aniket finished a bachelor's degree at DG Ruparel College of Arts, Commerce and Science in May 2026; everything else was self-taught. The site is one home page (about, selected work, contact) plus one case-study page per project.
 

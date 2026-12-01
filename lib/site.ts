@@ -50,13 +50,14 @@ export const SITE = {
   locality: "Mumbai",
   country: "India",
   /**
-   * The home page description. Written to read as a sentence a human would
-   * click, not a keyword list — but it still carries the two terms someone
-   * would actually search ("UI/UX designer", "full-stack web developer")
-   * alongside the name, which is the query this site can realistically win.
+   * The home page description. It opens with the line the site should be
+   * introduced by in search results, so keep that sentence first. The name and
+   * the two terms someone would actually search ("UI/UX designer",
+   * "full-stack developer") are carried by the title above, so the second
+   * sentence is free to say what the work is. Kept under 160 characters.
    */
   description:
-    "Aniket Naik is a UI/UX designer and full-stack web developer in Mumbai, India, building interfaces, motion and the code underneath them with Next.js, React and GSAP.",
+    "I’m a part-time designer and a full-time developer in Mumbai. I design interfaces, bring them to life with motion and build them with Next.js and GSAP.",
   email: EMAIL,
   linkedin: LINKEDIN,
   github: GITHUB,
