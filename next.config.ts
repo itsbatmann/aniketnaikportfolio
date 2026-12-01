@@ -7,6 +7,36 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/about", destination: "/#about", permanent: true }];
   },
+  // Baseline security headers (Vercel sends only HSTS by default) and a week
+  // of caching for the unhashed images in /public, which otherwise go out
+  // with max-age=0. Not `immutable`: these filenames do not change on edit.
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+      ...["/portrait.png", "/work/:file(.+\\.jpg)", "/interlude/:path*"].map(
+        (source) => ({
+          source,
+          headers: [
+            {
+              key: "Cache-Control",
+              value: "public, max-age=604800, stale-while-revalidate=86400",
+            },
+          ],
+        }),
+      ),
+    ];
+  },
   // Pin the workspace root so Turbopack does not walk up into the home directory.
   turbopack: {
     root: path.resolve(process.cwd()),

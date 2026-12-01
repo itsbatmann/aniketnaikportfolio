@@ -1,0 +1,29 @@
+# Aniket Naik
+
+> Personal portfolio of Aniket Naik, a UI/UX designer and full-stack web developer in Mumbai, India. Aniket designs and builds interfaces, motion and the code underneath them with Next.js, React and GSAP.
+
+Aniket describes the work as a part-time designer and a full-time developer building the whole thing: the interface, the motion and the code. Aniket finished a bachelor's degree at DG Ruparel College of Arts, Commerce and Science in May 2026; everything else was self-taught. The site is one home page (about, selected work, contact) plus one case-study page per project.
+
+Tools listed on the site: React, Next.js, GSAP, Framer Motion, Node, Express, MongoDB, PostgreSQL, SQL, Java, Python.
+
+## Site
+
+- [Home, about and selected work](https://aniketnaik.vercel.app/): who Aniket is, the five projects, and contact links.
+
+## Projects
+
+- [Automotive](https://aniketnaik.vercel.app/work/automotive): a front-end microsite for a performance car, built as a motion study with Next.js, GSAP and CSS. Live site: https://timelesswheels.vercel.app/
+- [Spider-Man](https://aniketnaik.vercel.app/work/spider-man): a fan site built around SVG line work drawn and animated stroke by stroke, using React, GSAP and SVG. In progress; no live site yet.
+- [CRM Platform](https://aniketnaik.vercel.app/work/crm): a full-stack customer-management system with its own API, database and authentication, built with Next.js. Live site: https://crm-rho-one-60.vercel.app/
+- [Cafe](https://aniketnaik.vercel.app/work/cafe): a neighbourhood cafe site with menu, story and a booking surface. Front end built with React and GSAP; back end in progress. Live site: https://work1-nine-lime.vercel.app/
+- [Lumora](https://aniketnaik.vercel.app/work/lumora): an online store for handcrafted lamps built with MongoDB, Express.js, React.js and GSAP. Live site: https://lamp-nine-alpha.vercel.app/
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/aniket--naik/): professional profile of Aniket Naik.
+- [GitHub](https://github.com/itsbatmann): public repositories under the username itsbatmann.
+
+## Optional
+
+- [Sitemap](https://aniketnaik.vercel.app/sitemap.xml)
+- [Portrait](https://aniketnaik.vercel.app/portrait.png)

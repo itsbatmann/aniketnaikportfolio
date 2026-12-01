@@ -10,7 +10,7 @@ import {
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollReset from "@/components/ScrollReset";
-import { SITE, SITE_URL, absoluteUrl } from "@/lib/site";
+import { SITE, SITE_URL } from "@/lib/site";
 
 // The display face: a Didone with the thick/thin contrast of the reference
 // lockup. `optical sizing` is on by default for variable fonts, which is what
@@ -116,71 +116,8 @@ export const metadata: Metadata = {
   },
 };
 
-/**
- * Identity graph for the site. `ProfilePage` + `Person` is the pairing Google
- * documents for a personal site, and it is what gives the name query something
- * structured to attach to.
- */
-const personLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  mainEntity: {
-    "@type": "Person",
-    "@id": absoluteUrl("/#person"),
-    name: SITE.name,
-    url: SITE_URL,
-    jobTitle: SITE.role,
-    description: SITE.description,
-    // The headshot from the about section. It is drawn as a CSS background
-    // there, which Google does not index as an image, so it is named here.
-    image: absoluteUrl(SITE.portrait),
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: SITE.locality,
-      addressCountry: SITE.country,
-    },
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: SITE.college,
-    },
-    knowsAbout: [
-      "UI design",
-      "UX design",
-      "Design systems",
-      "Front-end development",
-      "Next.js",
-      "React",
-      "GSAP",
-      // The rest of the kit, as listed in the "Works in" line on the site.
-      "Full-stack web development",
-      "Framer Motion",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "PostgreSQL",
-      "SQL",
-      "Java",
-      "Python",
-    ],
-    sameAs: [...SITE.socials],
-  },
-};
-
-/**
- * The site itself. Google reads `WebSite.name` on the home page for the site
- * name it prints above a result — without it, a vercel.app address tends to be
- * shown as "Vercel" or the bare host.
- */
-const websiteLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": absoluteUrl("/#website"),
-  name: SITE.name,
-  alternateName: [`${SITE.name} Portfolio`, "aniketnaik"],
-  url: absoluteUrl("/"),
-  inLanguage: "en",
-  author: { "@id": absoluteUrl("/#person") },
-};
+// Structured data is emitted per page (lib/schema.ts) so the ProfilePage
+// is claimed by the home page only, not by every case page.
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -200,19 +137,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`[data-anim]{visibility:visible!important}`}</style>
         </noscript>
-        {/* Rendered on the server so it is present in the HTML a crawler
-            receives without executing any JavaScript. */}
-        <script
-          type="application/ld+json"
-          // The payload is a literal defined above — no user input reaches it.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
-
-
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
-        />
         <ScrollReset />
         <SmoothScroll />
         {children}
